@@ -14,8 +14,8 @@ export default function HeroSection() {
     >
       {/* Background glows */}
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-600/8 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/4 w-[300px] h-[300px] bg-blue-600/6 rounded-full blur-[80px]" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-600/5 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 left-1/4 w-[300px] h-[300px] bg-blue-600/4 rounded-full blur-[80px]" />
       </div>
 
       <div className="section-container relative pt-24 pb-16">
@@ -53,8 +53,8 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="mb-2"
             >
-              <span className="tag-pill mb-4 inline-block">
-                🎓 Computer Science Engineer
+              <span className="tag-pill mb-4 inline-block font-medium">
+                ⚙️ Engineering Scalable Systems
               </span>
             </motion.div>
 
@@ -73,12 +73,7 @@ export default function HeroSection() {
               transition={{ duration: 0.6, delay: 0.35 }}
               className="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto"
             >
-              Full Stack Developer specializing in{" "}
-              <span className="text-slate-200 font-medium">Django</span> &{" "}
-              <span className="text-slate-200 font-medium">
-                Scalable Web Systems
-              </span>
-              . Building production-grade applications with clean architecture.
+              <span className="text-slate-200 font-medium">Backend-focused</span> Full Stack Developer. Building scalable applications using <span className="text-slate-200 font-medium">Django, Next.js, PostgreSQL, REST APIs,</span> and real-time architectures.
             </motion.p>
           </div>
 

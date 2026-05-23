@@ -1,12 +1,12 @@
 export const siteConfig = {
   name: "Harshal Ahire",
   tagline:
-    "Computer Science Engineer | Full Stack Intern | Django & Scalable Web Systems",
+    "Backend-focused Full Stack Developer | Scalable Web Systems",
   email: "harshddahire@gmail.com",
   github: "https://github.com/harshalahire07",
   linkedin: "https://linkedin.com/in/harshal-ahire07",
   location: "India",
-  resumeUrl: "/HARSHAL-AHIRE-Resume.pdf",
+  resumeUrl: "/Harshal_Ahire_Resume.pdf",
 };
 
 export const navLinks = [

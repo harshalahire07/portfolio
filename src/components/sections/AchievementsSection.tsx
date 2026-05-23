@@ -6,6 +6,15 @@ import { Trophy } from "lucide-react";
 
 const achievements = [
   {
+    icon: "💼",
+    title: "Full Stack Web Developer Internship",
+    org: "SPARD Technologies",
+    year: "Jan 2026 – Apr 2026",
+    description:
+      "Completed a production-oriented full-stack web development internship focused on backend systems, REST APIs, authentication workflows, and scalable application development using Django and PostgreSQL.",
+    tags: ["Django", "REST APIs", "PostgreSQL", "GitHub", "Backend"],
+  },
+  {
     icon: "🏆",
     title: "1st Prize — IoT Tech Fest",
     org: "College Technical Festival",
@@ -16,12 +25,12 @@ const achievements = [
   },
   {
     icon: "🎓",
-    title: "B.E. Computer Science Engineering",
-    org: "University",
-    year: "2021–2025",
+    title: "Backend Engineering Journey",
+    org: "Pimpri Chinchwad University",
+    year: "2023 – Present",
     description:
-      "Pursuing Bachelor of Engineering in Computer Science with focus on backend systems, databases, and software engineering principles.",
-    tags: ["Computer Science", "Software Engineering"],
+      "Pursuing B.Tech in Computer Science Engineering with focus on backend systems, scalable APIs, databases, and modern software engineering practices.",
+    tags: ["Computer Science", "Backend Systems", "Software Engineering"],
   },
 ];
 
@@ -38,7 +47,7 @@ export default function AchievementsSection() {
           </div>
         </FadeIn>
 
-        <div className="grid md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
           {achievements.map((item, i) => (
             <FadeIn key={item.title} delay={i * 0.1}>
               <motion.div

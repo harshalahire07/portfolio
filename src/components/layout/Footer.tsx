@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-slate-800/60 bg-[#0a1120]">
-      <div className="section-container pt-16 pb-10">
+      <div className="section-container pt-28 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-3">

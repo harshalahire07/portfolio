@@ -20,8 +20,8 @@ export default function AboutSection() {
           <FadeIn delay={0.1}>
             <div className="space-y-4 text-slate-400 leading-relaxed">
               <p>
-                I&apos;m Harshal Ahire, a Third-year Computer Science
-                Engineering student (2023–2027) with a strong passion for
+                I&apos;m Harshal Ahire, a Computer Science Engineering
+                student (B.Tech, 2023–2027) with a strong passion for
                 backend architecture and full-stack web development.
               </p>
               <p>

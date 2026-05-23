@@ -41,7 +41,7 @@ export default function ExperienceSection() {
                   <div className="flex flex-col gap-1 text-xs text-slate-500 sm:text-right">
                     <div className="flex items-center gap-1 sm:justify-end">
                       <Calendar className="w-3 h-3" />
-                      <span>2024 – Present</span>
+                      <span>Jan 2026 – Apr 2026</span>
                     </div>
                     <div className="flex items-center gap-1 sm:justify-end">
                       <MapPin className="w-3 h-3" />
@@ -52,23 +52,16 @@ export default function ExperienceSection() {
 
                 {/* Description */}
                 <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                  Working on the{" "}
-                  <span className="text-slate-200">
-                    EdgeMakers Facility Management System
-                  </span>{" "}
-                  — a production-deployed platform for managing facility assets,
-                  work orders, and maintenance staff. Leading API development
-                  and database design.
+                  Worked on backend-focused full-stack application development using Django, PostgreSQL, REST APIs, and scalable authentication workflows during a production-oriented internship at SPARD Technologies. Contributed to API integration, backend logic implementation, frontend-backend communication, and collaborative development workflows using Git and GitHub.
                 </p>
 
                 {/* Responsibilities */}
                 <div className="space-y-2 mb-5">
                   {[
-                    "Designed and implemented RESTful APIs with DRF ViewSets, custom serializers, and permission classes",
-                    "Architected normalized PostgreSQL schema for assets, work orders, and facility hierarchies",
-                    "Implemented JWT authentication with role-based access control (Admin, Staff, Viewer roles)",
-                    "Built automated email notification system using Django signals for work order assignments",
-                    "Optimized API query performance using select_related, prefetch_related, and database indexes",
+                    "Built and tested backend endpoints using Django REST Framework and Postman",
+                    "Worked on authentication workflows and frontend-backend integration",
+                    "Contributed to scalable application architecture and API integration",
+                    "Collaborated using Git, GitHub, and production-oriented workflows",
                   ].map((item) => (
                     <div
                       key={item}
@@ -87,10 +80,9 @@ export default function ExperienceSection() {
                     "Django",
                     "DRF",
                     "PostgreSQL",
-                    "JWT",
                     "REST API",
-                    "JavaScript",
-                    "Bootstrap",
+                    "Git",
+                    "GitHub",
                   ].map((tech) => (
                     <span key={tech} className="tag-pill">
                       {tech}
@@ -110,10 +102,10 @@ export default function ExperienceSection() {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
                   <div>
                     <h3 className="text-base font-semibold text-white">
-                      B.E. Computer Science & Engineering
+                      B.Tech Computer Science & Engineering
                     </h3>
                     <p className="text-slate-400 text-sm mt-0.5">
-                      Bachelor of Engineering — Pimpri Chinchwad University
+                      Bachelor of Technology — Pimpri Chinchwad University
                     </p>
                   </div>
                   <div className="text-xs text-slate-500">
@@ -136,6 +128,13 @@ export default function ExperienceSection() {
                     <span className="text-xs text-slate-400">
                       SY CGPA:{" "}
                       <span className="text-slate-200 font-semibold">8.8</span>
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0" />
+                    <span className="text-xs text-slate-400">
+                      TY CGPA:{" "}
+                      <span className="text-slate-200 font-semibold">8.94</span>
                     </span>
                   </div>
                 </div>

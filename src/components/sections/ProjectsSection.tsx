@@ -12,12 +12,12 @@ export default function ProjectsSection() {
       <div className="section-container">
         <FadeIn>
           <div className="text-center mb-16">
-            <span className="tag-pill mb-4 inline-block">Featured Work</span>
+            <span className="tag-pill mb-4 inline-block">Engineering Case Studies</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Projects I&apos;ve <span className="gradient-text">Built</span>
+              Systems I&apos;ve <span className="gradient-text">Architected</span>
             </h2>
             <p className="text-slate-500 mt-3 text-sm max-w-md mx-auto">
-              End-to-end systems built with production-quality architecture.
+              Deep dives into production-grade backend systems and scalable full-stack applications.
             </p>
           </div>
         </FadeIn>

@@ -74,7 +74,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#0f172a] text-slate-100 antialiased">
+      <body className="min-h-screen bg-[#0f172a] text-slate-100 antialiased flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
