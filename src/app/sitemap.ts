@@ -1,9 +1,8 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
-import { projects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://harshalahire.dev";
+  const base = "https://harshal-ahire.vercel.app";
 
   const staticPages = [
     {

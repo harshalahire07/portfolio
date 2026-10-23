@@ -1,12 +1,12 @@
 "use client";
 
-import { FadeIn, Stagger, StaggerItem } from "@/components/ui/Animations";
-import { motion } from "framer-motion";
 import {
   SiPython,
   SiDjango,
+  SiFlask,
   SiPostgresql,
   SiMysql,
+  SiSqlite,
   SiTypescript,
   SiJavascript,
   SiGit,
@@ -16,118 +16,139 @@ import {
   SiNextdotjs,
   SiReact,
   SiTailwindcss,
-  SiFirebase,
-  SiDocker,
 } from "react-icons/si";
-import { FaJava, FaC } from "react-icons/fa6";
-import { Database, Server, Layout, Wrench } from "lucide-react";
+import { FaJava } from "react-icons/fa6";
+import {
+  Code,
+  Server,
+  Database,
+  Layers,
+  Terminal,
+  Radio,
+  Sparkles,
+  Wifi,
+  type LucideIcon,
+} from "lucide-react";
 import type { IconType } from "react-icons";
 
-interface Tech {
+interface TechItem {
   name: string;
-  Icon: IconType | any;
-  color: string;
-  iconColor: string;
+  Icon: IconType | LucideIcon;
 }
 
 interface Category {
   title: string;
-  icon: any;
-  items: Tech[];
+  icon: LucideIcon;
+  colSpan?: string;
+  items: TechItem[];
 }
 
 const techCategories: Category[] = [
   {
-    title: "Backend",
-    icon: Server,
+    title: "Languages",
+    icon: Code,
     items: [
-      { name: "Python", Icon: SiPython, color: "from-yellow-500/15 to-blue-500/15", iconColor: "#3776ab" },
-      { name: "Django", Icon: SiDjango, color: "from-emerald-500/15 to-green-500/15", iconColor: "#0c4b33" },
-      { name: "REST APIs", Icon: Server, color: "from-blue-500/15 to-indigo-500/15", iconColor: "#6366f1" },
-      { name: "Java", Icon: FaJava, color: "from-red-600/15 to-orange-500/15", iconColor: "#f89820" },
-      { name: "C++", Icon: SiCplusplus, color: "from-violet-600/15 to-blue-600/15", iconColor: "#9C7DD1" },
-      { name: "C", Icon: FaC, color: "from-blue-700/15 to-indigo-600/15", iconColor: "#6393C8" },
-    ]
+      { name: "Python", Icon: SiPython },
+      { name: "Java", Icon: FaJava },
+      { name: "TypeScript", Icon: SiTypescript },
+      { name: "JavaScript", Icon: SiJavascript },
+      { name: "C / C++", Icon: SiCplusplus },
+    ],
   },
   {
-    title: "Databases",
+    title: "Backend & APIs",
+    icon: Server,
+    items: [
+      { name: "Django & DRF", Icon: SiDjango },
+      { name: "Flask", Icon: SiFlask },
+      { name: "REST APIs", Icon: Server },
+      { name: "WebSockets", Icon: Radio },
+      { name: "SQLAlchemy", Icon: Database },
+    ],
+  },
+  {
+    title: "Databases & Storage",
     icon: Database,
     items: [
-      { name: "PostgreSQL", Icon: SiPostgresql, color: "from-blue-600/15 to-sky-500/15", iconColor: "#336791" },
-      { name: "MySQL", Icon: SiMysql, color: "from-orange-500/15 to-yellow-500/15", iconColor: "#4479a1" },
-      { name: "Firebase", Icon: SiFirebase, color: "from-yellow-500/15 to-orange-500/15", iconColor: "#FFCA28" },
-    ]
+      { name: "PostgreSQL", Icon: SiPostgresql },
+      { name: "MySQL", Icon: SiMysql },
+      { name: "SQLite", Icon: SiSqlite },
+    ],
   },
   {
     title: "Frontend",
-    icon: Layout,
+    icon: Layers,
     items: [
-      { name: "Next.js", Icon: SiNextdotjs, color: "from-slate-600/15 to-slate-400/15", iconColor: "#ffffff" },
-      { name: "React", Icon: SiReact, color: "from-cyan-500/15 to-blue-500/15", iconColor: "#61DAFB" },
-      { name: "TypeScript", Icon: SiTypescript, color: "from-blue-500/15 to-indigo-500/15", iconColor: "#3178c6" },
-      { name: "JavaScript", Icon: SiJavascript, color: "from-yellow-400/15 to-amber-500/15", iconColor: "#f7df1e" },
-      { name: "Tailwind CSS", Icon: SiTailwindcss, color: "from-cyan-400/15 to-blue-500/15", iconColor: "#38B2AC" },
-    ]
+      { name: "Next.js", Icon: SiNextdotjs },
+      { name: "React", Icon: SiReact },
+      { name: "Tailwind CSS", Icon: SiTailwindcss },
+    ],
   },
   {
-    title: "Tools & Architecture",
-    icon: Wrench,
+    title: "Tools, Systems & AI",
+    icon: Terminal,
+    colSpan: "md:col-span-2 lg:col-span-2",
     items: [
-      { name: "Git", Icon: SiGit, color: "from-red-500/15 to-orange-500/15", iconColor: "#f05032" },
-      { name: "GitHub", Icon: SiGithub, color: "from-slate-500/15 to-gray-500/15", iconColor: "#e6edf3" },
-      { name: "Linux", Icon: SiLinux, color: "from-slate-400/15 to-yellow-400/15", iconColor: "#fcc624" },
-      { name: "WebSockets", Icon: Server, color: "from-purple-500/15 to-pink-500/15", iconColor: "#a855f7" },
-    ]
-  }
+      { name: "Git", Icon: SiGit },
+      { name: "GitHub", Icon: SiGithub },
+      { name: "Linux", Icon: SiLinux },
+      { name: "Cohere API & ML", Icon: Sparkles },
+      { name: "MQTT Protocol", Icon: Wifi },
+    ],
+  },
 ];
 
 export default function TechStackSection() {
   return (
-    <section id="tech" className="py-24">
+    <section id="tech" className="py-20 sm:py-24 border-t border-[#222936] bg-[#0a0d12]">
       <div className="section-container">
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="tag-pill mb-4 inline-block">Tech Stack</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Engineering <span className="gradient-text">Arsenal</span>
-            </h2>
-            <p className="text-slate-500 mt-3 text-sm max-w-md mx-auto">
-              Technologies I use to build, ship, and maintain production systems.
-            </p>
-          </div>
-        </FadeIn>
+        {/* Section Header */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="text-xs font-mono font-medium text-[#94a3b8] uppercase tracking-wider block mb-2">
+            Technical Stack
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#f0f4f8] tracking-tight">
+            Technologies & Tools
+          </h2>
+          <p className="text-sm sm:text-base text-[#94a3b8] mt-2.5 max-w-lg mx-auto leading-relaxed">
+            Languages, frameworks, databases, and engineering tools utilized across my projects and systems.
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-          {techCategories.map((category, catIndex) => (
-            <FadeIn key={category.title} delay={catIndex * 0.1}>
-              <div className="glass-card p-6 border border-slate-800/60 h-full">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-lg bg-slate-800/80 flex items-center justify-center border border-slate-700/50">
-                    <category.icon className="w-5 h-5 text-indigo-400" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-slate-200">{category.title}</h3>
+        {/* Categories Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+          {techCategories.map((category) => (
+            <div
+              key={category.title}
+              className={`bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-5 sm:p-6 transition-colors duration-150 flex flex-col justify-between ${
+                category.colSpan || ""
+              }`}
+            >
+              <div>
+                {/* Category Header */}
+                <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[#222936]">
+                  <category.icon className="w-4 h-4 text-[#3b82f6] flex-shrink-0" />
+                  <h3 className="text-sm font-semibold text-[#f0f4f8] tracking-tight">
+                    {category.title}
+                  </h3>
                 </div>
-                
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+                {/* Badges / Tech items */}
+                <div className="flex flex-wrap gap-2">
                   {category.items.map((tech) => (
-                    <motion.div
+                    <div
                       key={tech.name}
-                      whileHover={{ y: -2, scale: 1.02 }}
-                      transition={{ duration: 0.15 }}
-                      className={`bg-gradient-to-br ${tech.color} border border-slate-700/40 rounded-xl p-3 flex flex-col items-center gap-2 cursor-default hover:border-slate-600/80 transition-colors`}
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#171d26] border border-[#222936] hover:border-[#323d4f] transition-colors text-xs text-[#cbd5e1]"
                     >
-                      <tech.Icon
-                        className="w-6 h-6 flex-shrink-0"
-                        style={{ color: tech.iconColor }}
-                      />
-                      <span className="text-xs font-medium text-slate-300 text-center leading-tight">
+                      <tech.Icon className="w-3.5 h-3.5 text-[#94a3b8] flex-shrink-0" />
+                      <span className="font-mono text-xs text-[#f0f4f8]">
                         {tech.name}
                       </span>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               </div>
-            </FadeIn>
+            </div>
           ))}
         </div>
       </div>

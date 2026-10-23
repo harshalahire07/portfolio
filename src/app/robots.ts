@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://harshalahire.dev/sitemap.xml",
+    sitemap: "https://harshal-ahire.vercel.app/sitemap.xml",
   };
 }

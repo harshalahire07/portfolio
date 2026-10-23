@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "";
-
 interface ContactPayload {
   name: string;
   email: string;
@@ -52,12 +49,32 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const apiKey = process.env.RESEND_API_KEY;
+    const toEmail = process.env.CONTACT_TO_EMAIL;
+
+    if (!apiKey) {
+      console.error("Contact API error: RESEND_API_KEY is not configured.");
+      return NextResponse.json(
+        { error: "Contact service is not configured. Please try reaching out directly via email." },
+        { status: 500 },
+      );
+    }
+
+    if (!toEmail) {
+      console.error("Contact API error: CONTACT_TO_EMAIL is not configured.");
+      return NextResponse.json(
+        { error: "Contact recipient is not configured. Please try reaching out directly via email." },
+        { status: 500 },
+      );
+    }
+
+    const resend = new Resend(apiKey);
     const cleanName = sanitize(name);
     const cleanMessage = sanitize(message);
 
     const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
-      to: TO_EMAIL,
+      to: toEmail,
       replyTo: email,
       subject: `Portfolio Contact: ${cleanName}`,
       html: `

@@ -1,90 +1,96 @@
 "use client";
 
-import { FadeIn } from "@/components/ui/Animations";
-import { Briefcase, Calendar, MapPin, ExternalLink } from "lucide-react";
+import { Calendar, MapPin } from "lucide-react";
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24 bg-slate-900/30">
+    <section id="experience" className="py-20 sm:py-24 border-t border-[#222936] bg-[#0a0d12]">
       <div className="section-container">
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="tag-pill mb-4 inline-block">Experience</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Where I&apos;ve <span className="gradient-text">Worked</span>
-            </h2>
-          </div>
-        </FadeIn>
+        {/* Section Header */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="text-xs font-mono font-medium text-[#94a3b8] uppercase tracking-wider block mb-2">
+            History
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#f0f4f8] tracking-tight">
+            Experience & Education
+          </h2>
+          <p className="text-sm sm:text-base text-[#94a3b8] mt-2.5 max-w-lg mx-auto leading-relaxed">
+            Professional internship background and computer science academic foundation.
+          </p>
+        </div>
 
-        <FadeIn delay={0.1}>
-          <div className="max-w-3xl mx-auto">
-            <div className="relative pl-8 before:absolute before:left-3 before:top-2 before:bottom-0 before:w-px before:bg-gradient-to-b before:from-indigo-500/50 before:to-transparent">
+        {/* Timeline Container */}
+        <div className="max-w-3xl mx-auto">
+          <div className="relative border-l border-[#222936] ml-4 sm:ml-8 pl-6 sm:pl-8 space-y-10">
+            {/* Experience Entry: SPARD Technologies */}
+            <div className="relative">
               {/* Timeline dot */}
-              <div className="absolute left-0 top-0 w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-white" />
-              </div>
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#3b82f6] border-2 border-[#0a0d12]" />
 
-              <div className="glass-card p-6 ml-2">
+              <div className="bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-6 transition-colors duration-150">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
                   <div>
-                    <h3 className="text-lg font-semibold text-white">
+                    <h3 className="text-base sm:text-lg font-semibold text-[#f0f4f8] tracking-tight">
                       Full Stack Web Developer Intern
                     </h3>
-                    <div className="flex items-center gap-1.5 mt-1">
-                      <Briefcase className="w-3.5 h-3.5 text-indigo-400" />
-                      <span className="text-indigo-400 font-medium text-sm">
-                        SPARD Technologies
-                      </span>
-                    </div>
+                    <p className="text-sm font-medium text-[#3b82f6] mt-0.5">
+                      SPARD Technologies
+                    </p>
                   </div>
-                  <div className="flex flex-col gap-1 text-xs text-slate-500 sm:text-right">
-                    <div className="flex items-center gap-1 sm:justify-end">
-                      <Calendar className="w-3 h-3" />
+
+                  <div className="flex flex-col gap-1 text-xs font-mono text-[#94a3b8] sm:text-right">
+                    <div className="flex items-center gap-1.5 sm:justify-end">
+                      <Calendar className="w-3.5 h-3.5" />
                       <span>Jan 2026 – Apr 2026</span>
                     </div>
-                    <div className="flex items-center gap-1 sm:justify-end">
-                      <MapPin className="w-3 h-3" />
+                    <div className="flex items-center gap-1.5 sm:justify-end">
+                      <MapPin className="w-3.5 h-3.5" />
                       <span>India (Remote / Hybrid)</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Description */}
-                <p className="text-slate-400 text-sm leading-relaxed mb-5">
-                  Worked on backend-focused full-stack application development using Django, PostgreSQL, REST APIs, and scalable authentication workflows during a production-oriented internship at SPARD Technologies. Contributed to API integration, backend logic implementation, frontend-backend communication, and collaborative development workflows using Git and GitHub.
+                <p className="text-sm text-[#cbd5e1] leading-relaxed mb-4">
+                  Contributed to full-stack web application development and backend architecture, engineering RESTful services and relational database workflows using Django and PostgreSQL. Focused on clean API design, authentication pipelines, and Git-driven collaboration.
                 </p>
 
-                {/* Responsibilities */}
+                {/* Key Responsibilities */}
                 <div className="space-y-2 mb-5">
                   {[
-                    "Built and tested backend endpoints using Django REST Framework and Postman",
-                    "Worked on authentication workflows and frontend-backend integration",
-                    "Contributed to scalable application architecture and API integration",
-                    "Collaborated using Git, GitHub, and production-oriented workflows",
-                  ].map((item) => (
+                    "Engineered and validated RESTful endpoints using Django REST Framework and Postman",
+                    "Implemented secure token-based authentication workflows and role-based access control (RBAC)",
+                    "Designed normalized PostgreSQL schemas to maintain transactional data integrity",
+                    "Collaborated with engineering team members using Git and GitHub for version control and code reviews",
+                  ].map((responsibility) => (
                     <div
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm"
+                      key={responsibility}
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed"
                     >
-                      <div className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 flex-shrink-0" />
-                      <span className="text-slate-400">{item}</span>
+                      <span className="text-[#3b82f6] select-none mt-0.5 text-xs font-bold">
+                        ▸
+                      </span>
+                      <span>{responsibility}</span>
                     </div>
                   ))}
                 </div>
 
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-700/50">
+                {/* Tech tags */}
+                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#222936]">
                   {[
                     "Python",
                     "Django",
                     "DRF",
                     "PostgreSQL",
-                    "REST API",
+                    "REST APIs",
                     "Git",
                     "GitHub",
                   ].map((tech) => (
-                    <span key={tech} className="tag-pill">
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 text-xs font-mono text-[#cbd5e1] bg-[#171d26] border border-[#222936] rounded"
+                    >
                       {tech}
                     </span>
                   ))}
@@ -92,56 +98,59 @@ export default function ExperienceSection() {
               </div>
             </div>
 
-            {/* Education */}
-            <div className="relative pl-8 mt-8 before:absolute before:left-3 before:top-0 before:bottom-0 before:w-px before:bg-slate-800">
-              <div className="absolute left-0 top-0 w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-slate-400" />
-              </div>
+            {/* Education Entry */}
+            <div className="relative">
+              {/* Timeline dot */}
+              <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#94a3b8] border-2 border-[#0a0d12]" />
 
-              <div className="glass-card p-6 ml-2">
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+              <div className="bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-6 transition-colors duration-150">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
                   <div>
-                    <h3 className="text-base font-semibold text-white">
-                      B.Tech Computer Science & Engineering
+                    <h3 className="text-base sm:text-lg font-semibold text-[#f0f4f8] tracking-tight">
+                      B.Tech in Computer Science & Engineering
                     </h3>
-                    <p className="text-slate-400 text-sm mt-0.5">
-                      Bachelor of Technology — Pimpri Chinchwad University
+                    <p className="text-sm text-[#94a3b8] mt-0.5">
+                      Pimpri Chinchwad University
                     </p>
                   </div>
-                  <div className="text-xs text-slate-500">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      <span>2023 – 2027</span>
-                    </div>
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#94a3b8]">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span>2023 – 2027</span>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-4 mt-4 pt-3 border-t border-slate-700/50">
+
+                <p className="text-sm text-[#cbd5e1] leading-relaxed mb-4">
+                  Core coursework in Data Structures & Algorithms, Database Management Systems, Operating Systems, Computer Networks, and Software Engineering.
+                </p>
+
+                {/* CGPA Indicators */}
+                <div className="flex flex-wrap gap-4 pt-4 border-t border-[#222936] text-xs font-mono text-[#94a3b8]">
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0" />
-                    <span className="text-xs text-slate-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+                    <span>
                       FY CGPA:{" "}
-                      <span className="text-slate-200 font-semibold">8.26</span>
+                      <span className="text-[#f0f4f8] font-semibold">8.26</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0" />
-                    <span className="text-xs text-slate-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+                    <span>
                       SY CGPA:{" "}
-                      <span className="text-slate-200 font-semibold">8.8</span>
+                      <span className="text-[#f0f4f8] font-semibold">8.80</span>
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0" />
-                    <span className="text-xs text-slate-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+                    <span>
                       TY CGPA:{" "}
-                      <span className="text-slate-200 font-semibold">8.94</span>
+                      <span className="text-[#f0f4f8] font-semibold">8.94</span>
                     </span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </FadeIn>
+        </div>
       </div>
     </section>
   );

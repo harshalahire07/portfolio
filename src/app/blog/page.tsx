@@ -19,9 +19,6 @@ function formatDate(dateStr: string) {
 }
 
 export default function BlogPage() {
-  const featured = blogPosts.filter((p) => p.featured);
-  const rest = blogPosts.filter((p) => !p.featured);
-
   return (
     <div className="min-h-screen pt-24 pb-24">
       <div className="section-container">

@@ -1,144 +1,146 @@
 import type { Metadata } from "next";
 import { projects } from "@/lib/projects";
-import { FadeIn } from "@/components/ui/Animations";
-import { Github, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Github, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Detailed breakdown of projects built by Harshal Ahire — including a disease prediction system, facility management platform, and award-winning IoT system.",
+    "Detailed breakdown of projects built by Harshal Ahire — including full-stack platforms, healthcare diagnostic systems, and IoT architecture.",
 };
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen pt-24 pb-24">
+    <div className="min-h-screen pt-24 pb-24 bg-[#0a0d12]">
       <div className="section-container">
-        {/* Header */}
-        <FadeIn>
-          <div className="mb-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors mb-8 group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-          </div>
-          <div className="mb-16">
-            <span className="tag-pill mb-4 inline-block">Architecture & Systems</span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              Engineering <span className="gradient-text">Case Studies</span>
-            </h1>
-            <p className="text-slate-400 max-w-lg leading-relaxed">
-              Deep dives into the technical challenges, architecture decisions, and database designs of production-grade systems I&apos;ve engineered.
-            </p>
-          </div>
-        </FadeIn>
+        {/* Navigation & Header */}
+        <div className="mb-12 sm:mb-16">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#94a3b8] hover:text-[#f0f4f8] transition-colors mb-8 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded px-1"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            Back to Home
+          </Link>
 
-        {/* Projects */}
-        <div className="space-y-8">
+          <span className="text-xs font-mono font-medium text-[#94a3b8] uppercase tracking-wider block mb-2">
+            Engineering Case Studies
+          </span>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#f0f4f8] tracking-tight mb-3">
+            Projects & Systems
+          </h1>
+          <p className="text-sm sm:text-base text-[#94a3b8] max-w-xl leading-relaxed">
+            Technical breakdowns of system architecture, implementation decisions, database designs, and problem statements.
+          </p>
+        </div>
+
+        {/* Projects List */}
+        <div className="space-y-6 sm:space-y-8">
           {projects.map((project, i) => (
-            <FadeIn key={project.slug} delay={i * 0.08}>
-              <article
-                id={project.slug}
-                className="glass-card p-6 sm:p-8 hover:border-slate-600/80 transition-colors"
-              >
-                <div className="flex flex-col lg:flex-row lg:items-start gap-6">
-                  {/* Left: Main Info */}
-                  <div className="flex-1">
-                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                      <div className="text-slate-700 font-mono text-4xl font-bold">
-                        0{i + 1}
-                      </div>
-                      {project.badge && (
-                        <span className="tag-pill text-amber-300 border-amber-500/30 bg-amber-500/10">
-                          {project.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <h2 className="text-2xl font-bold text-white mb-1">
-                      {project.title}
-                    </h2>
-                    <p className="text-indigo-400 font-medium text-sm mb-4">
-                      {project.subtitle}
-                    </p>
-
-                    {/* Role badge */}
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-400 mb-5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-                      Role: {project.role}
-                    </div>
-
-                    <p className="text-slate-400 leading-relaxed mb-6 text-sm sm:text-base">
-                      {project.longDescription}
-                    </p>
-
-                    {/* Key Highlights */}
-                    <div className="mb-6">
-                      <h3 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">
-                        Architecture & Implementation
-                      </h3>
-                      <div className="space-y-2.5">
-                        {project.highlights.map((h) => (
-                          <div key={h} className="flex items-start gap-2.5">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
-                            <span className="text-slate-400 text-sm leading-relaxed">
-                              {h}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Tech stack */}
-                    <div className="mb-8">
-                      <h3 className="text-sm font-semibold text-slate-300 mb-3 uppercase tracking-wider">
-                        Tech Stack
-                      </h3>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tech.map((t) => (
-                          <span key={t} className="tag-pill">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-slate-700/50">
-                      {project.live && (
-                        <a
-                          href={project.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 transition-all text-sm font-medium shadow-lg shadow-indigo-500/20"
-                        >
-                          Live Demo
-                        </a>
-                      )}
-                      {project.github ? (
-                        <a
-                          href={project.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          id={`github-${project.slug}`}
-                          className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 hover:border-slate-600 hover:text-white transition-all text-sm font-medium"
-                        >
-                          <Github className="w-4 h-4" />
-                          View on GitHub
-                        </a>
-                      ) : (
-                        <div className="flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl border border-slate-700/50 text-slate-600 text-xs leading-snug cursor-default">
-                          Code not publicly available
-                        </div>
-                      )}
-                    </div>
-                  </div>
+            <article
+              key={project.slug}
+              id={project.slug}
+              className="bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-6 sm:p-8 transition-colors duration-150"
+            >
+              {/* Meta row: Index, Badge, Role */}
+              <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-xs font-mono text-[#64748b]">
+                    0{i + 1} / 0{projects.length}
+                  </span>
+                  {project.badge && (
+                    <span className="px-2.5 py-0.5 rounded text-xs font-mono font-medium text-[#cbd5e1] bg-[#171d26] border border-[#222936]">
+                      {project.badge}
+                    </span>
+                  )}
                 </div>
-              </article>
-            </FadeIn>
+
+                <div className="text-xs font-mono text-[#94a3b8] bg-[#171d26] border border-[#222936] px-2.5 py-1 rounded">
+                  Role: {project.role}
+                </div>
+              </div>
+
+              {/* Title & Subtitle */}
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#f0f4f8] tracking-tight mb-1">
+                {project.title}
+              </h2>
+              <p className="text-xs sm:text-sm font-mono text-[#94a3b8] mb-5">
+                {project.subtitle}
+              </p>
+
+              {/* Long Description / Problem Context */}
+              <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed mb-6">
+                {project.longDescription}
+              </p>
+
+              {/* Key Implementation Highlights */}
+              <div className="mb-6">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#94a3b8] mb-3">
+                  Key Implementations & Architecture
+                </h3>
+                <div className="space-y-2">
+                  {project.highlights.map((h) => (
+                    <div
+                      key={h}
+                      className="flex items-start gap-2.5 text-sm text-[#cbd5e1] leading-relaxed"
+                    >
+                      <span className="text-[#3b82f6] select-none mt-0.5 text-xs font-bold">
+                        ▸
+                      </span>
+                      <span>{h}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Technical Stack Tags */}
+              <div className="mb-6">
+                <h3 className="text-xs font-mono uppercase tracking-wider text-[#94a3b8] mb-2.5">
+                  Technical Stack
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="px-2.5 py-1 text-xs font-mono text-[#cbd5e1] bg-[#171d26] border border-[#222936] rounded"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Actions Footer */}
+              <div className="flex flex-wrap items-center gap-3 pt-5 border-t border-[#222936]">
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    id={`github-${project.slug}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#171d26] border border-[#222936] text-[#cbd5e1] hover:text-[#f0f4f8] hover:border-[#323d4f] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+                  >
+                    <Github className="w-4 h-4 text-[#94a3b8]" />
+                    View on GitHub
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-[#64748b]">
+                    Code not publicly available
+                  </span>
+                )}
+
+                {project.live && (
+                  <a
+                    href={project.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[#f0f4f8] text-[#0a0d12] hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6]"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+              </div>
+            </article>
           ))}
         </div>
       </div>

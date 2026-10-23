@@ -2,25 +2,34 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-background: #0f172a;
-  --color-surface: #1e293b;
-  --color-border-default: #334155;
-  --color-muted: #64748b;
-  --color-subtle: #94a3b8;
-  --color-foreground: #f1f5f9;
+  --color-canvas: #0a0d12;
+  --color-surface: #11151c;
+  --color-surface-subtle: #171d26;
+  --color-border-default: #222936;
+  --color-border-interactive: #323d4f;
+  --color-text-primary: #f0f4f8;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-accent: #3b82f6;
+
+  /* Backward-compatibility theme bindings */
+  --color-background: #0a0d12;
+  --color-foreground: #f0f4f8;
+  --color-muted: #94a3b8;
+  --color-subtle: #cbd5e1;
   --color-accent-blue: #3b82f6;
-  --color-accent-indigo: #6366f1;
+  --color-accent-indigo: #3b82f6;
 
-  --animate-fade-up: fadeUp 0.6s ease forwards;
+  --animate-fade-up: fadeUp 0.4s ease forwards;
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 
   @keyframes fadeUp {
     0% {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(16px);
     }
     100% {
       opacity: 1;
@@ -31,16 +40,30 @@
 
 /* ─── CSS Variables ─────────────────────────────────────── */
 :root {
-  --font-inter: "Inter", system-ui, sans-serif;
-  --font-geist-mono: "JetBrains Mono", "Fira Code", monospace;
-  --background: #0f172a;
-  --surface: #1e293b;
-  --border: #334155;
-  --foreground: #f1f5f9;
-  --muted-color: #64748b;
-  --subtle-color: #94a3b8;
+  --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: var(--font-geist-mono);
+
+  /* Approved Design Tokens */
+  --canvas: #0a0d12;
+  --surface: #11151c;
+  --surface-subtle: #171d26;
+  --border-default: #222936;
+  --border-interactive: #323d4f;
+  --text-primary: #f0f4f8;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #3b82f6;
+
+  /* Backward compatibility CSS variables */
+  --background: #0a0d12;
+  --surface-legacy: #11151c;
+  --border: #222936;
+  --foreground: #f0f4f8;
+  --muted-color: #94a3b8;
+  --subtle-color: #cbd5e1;
   --accent-blue: #3b82f6;
-  --accent-indigo: #6366f1;
+  --accent-indigo: #3b82f6;
 }
 
 /* ─── Reset ─────────────────────────────────────────────── */
@@ -56,8 +79,8 @@ html {
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--canvas);
+  color: var(--text-primary);
   font-family: var(--font-inter);
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -69,52 +92,47 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-default);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--muted-color);
+  background: var(--border-interactive);
 }
 
 /* ─── Selection ──────────────────────────────────────────── */
 ::selection {
-  background: rgba(99, 102, 241, 0.3);
-  color: #f1f5f9;
+  background: rgba(59, 130, 246, 0.25);
+  color: var(--text-primary);
 }
 
 /* ─── Focus ring ─────────────────────────────────────────── */
 *:focus-visible {
-  outline: 2px solid var(--accent-indigo);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* ─── Utility: Gradient text ─────────────────────────────── */
-.gradient-text {
-  background: linear-gradient(135deg, #60a5fa 0%, #818cf8 50%, #a78bfa 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ─── Utility: Glass card ────────────────────────────────── */
-.glass-card {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.8);
+/* ─── Utility: Solid Surface Card (replaces translucent glass) ─ */
+.glass-card,
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-default);
   border-radius: 12px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.35);
 }
 
-/* ─── Utility: Dot grid background ──────────────────────── */
+/* ─── Utility: Clean Typography Highlight (replaces multi-color gradient) ─ */
+.gradient-text {
+  color: var(--text-primary);
+  background: none;
+  -webkit-text-fill-color: initial;
+}
+
+/* ─── Utility: Dot grid background (disabled for clean solid canvas) ─ */
 .dot-grid {
-  background-image: radial-gradient(
-    rgba(148, 163, 184, 0.07) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
+  background-image: none;
 }
 
 /* ─── Utility: Tag pill ──────────────────────────────────── */
@@ -125,16 +143,16 @@ body {
   border-radius: 9999px;
   font-size: 0.72rem;
   font-weight: 500;
-  font-family: var(--font-geist-mono);
-  background: rgba(99, 102, 241, 0.12);
-  color: #a5b4fc;
-  border: 1px solid rgba(99, 102, 241, 0.25);
+  font-family: var(--font-mono);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
   letter-spacing: 0.02em;
 }
 
 /* ─── Utility: Section container ────────────────────────── */
 .section-container {
-  max-width: 1100px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -148,25 +166,25 @@ body {
 /* ─── Prose (blog) dark mode overrides ──────────────────── */
 .prose {
   --tw-prose-body: #cbd5e1;
-  --tw-prose-headings: #f1f5f9;
-  --tw-prose-links: #818cf8;
-  --tw-prose-bold: #f1f5f9;
-  --tw-prose-code: #a5b4fc;
-  --tw-prose-pre-bg: #1e293b;
-  --tw-prose-hr: #334155;
+  --tw-prose-headings: #f0f4f8;
+  --tw-prose-links: #3b82f6;
+  --tw-prose-bold: #f0f4f8;
+  --tw-prose-code: #cbd5e1;
+  --tw-prose-pre-bg: #11151c;
+  --tw-prose-hr: #222936;
   --tw-prose-quotes: #94a3b8;
-  --tw-prose-quote-borders: #6366f1;
+  --tw-prose-quote-borders: #3b82f6;
   --tw-prose-bullets: #475569;
   --tw-prose-counters: #475569;
-  --tw-prose-captions: #64748b;
-  --tw-prose-th-borders: #334155;
-  --tw-prose-td-borders: #1e293b;
+  --tw-prose-captions: #94a3b8;
+  --tw-prose-th-borders: #222936;
+  --tw-prose-td-borders: #171d26;
 }
 
 .prose pre {
-  background: #1e293b !important;
-  border: 1px solid #334155;
-  border-radius: 12px;
+  background: #11151c !important;
+  border: 1px solid #222936;
+  border-radius: 10px;
   overflow-x: auto;
 }
 
@@ -176,7 +194,9 @@ body {
 }
 
 .prose code {
-  background: rgba(30, 41, 59, 0.8);
+  background: #171d26;
+  border: 1px solid #222936;
+  color: #cbd5e1;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 0.85em;

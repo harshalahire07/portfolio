@@ -1,110 +1,122 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { FadeIn, Stagger, StaggerItem } from "@/components/ui/Animations";
+import { motion, useReducedMotion } from "framer-motion";
 import { projects } from "@/lib/projects";
 import { ArrowUpRight, Github } from "lucide-react";
+import Button from "@/components/ui/Button";
 
 export default function ProjectsSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <section id="projects" className="py-24 bg-slate-900/30">
+    <section id="projects" className="py-20 sm:py-24 border-t border-[#222936] bg-[#0a0d12]">
       <div className="section-container">
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="tag-pill mb-4 inline-block">Engineering Case Studies</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Systems I&apos;ve <span className="gradient-text">Architected</span>
-            </h2>
-            <p className="text-slate-500 mt-3 text-sm max-w-md mx-auto">
-              Deep dives into production-grade backend systems and scalable full-stack applications.
-            </p>
-          </div>
-        </FadeIn>
+        {/* Section Header */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="text-xs font-mono font-medium text-[#94a3b8] uppercase tracking-wider block mb-2">
+            Selected Work
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#f0f4f8] tracking-tight">
+            Featured Projects
+          </h2>
+          <p className="text-sm sm:text-base text-[#94a3b8] mt-2.5 max-w-lg mx-auto leading-relaxed">
+            Production-grade web applications, backend services, and distributed systems.
+          </p>
+        </div>
 
-        <Stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-10">
           {projects.map((project, i) => (
-            <StaggerItem key={project.slug}>
-              <motion.div
-                whileHover={{ y: -5 }}
-                transition={{ duration: 0.25 }}
-                className="group glass-card p-6 flex flex-col h-full hover:border-slate-600/80 transition-colors"
-              >
-                {/* Badge */}
-                {project.badge && (
-                  <span className="tag-pill mb-3 self-start">
-                    {project.badge}
-                  </span>
-                )}
-
-                {/* Number indicator */}
-                <div className="text-5xl font-bold text-slate-800 mb-3 font-mono">
-                  0{i + 1}
+            <motion.div
+              key={project.slug}
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              transition={{ duration: 0.15 }}
+              className="bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-6 flex flex-col justify-between transition-colors duration-150"
+            >
+              <div>
+                {/* Header row: Index/Badge & Title */}
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <div>
+                    <span className="text-xs font-mono text-[#64748b] block mb-1">
+                      0{i + 1}
+                    </span>
+                    <h3 className="text-lg font-semibold text-[#f0f4f8] tracking-tight">
+                      {project.title}
+                    </h3>
+                  </div>
+                  {project.badge && (
+                    <span className="px-2.5 py-0.5 rounded text-xs font-mono font-medium text-[#cbd5e1] bg-[#171d26] border border-[#222936] flex-shrink-0">
+                      {project.badge}
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="text-lg font-semibold text-white mb-1">
-                  {project.title}
-                </h3>
-                <p className="text-xs text-indigo-400 font-medium mb-3">
+                {/* Subtitle */}
+                <p className="text-xs font-mono text-[#94a3b8] mb-3">
                   {project.subtitle}
                 </p>
-                <p className="text-slate-500 text-sm leading-relaxed mb-4 flex-1">
+
+                {/* Description */}
+                <p className="text-sm text-[#cbd5e1] leading-relaxed mb-4">
                   {project.description}
                 </p>
 
-                {/* Tech stack */}
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {project.tech.slice(0, 4).map((t) => (
-                    <span key={t} className="tag-pill">
+                {/* Technical Stack Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech.slice(0, 5).map((t) => (
+                    <span
+                      key={t}
+                      className="px-2 py-0.5 text-xs font-mono text-[#cbd5e1] bg-[#171d26] border border-[#222936] rounded"
+                    >
                       {t}
                     </span>
                   ))}
-                  {project.tech.length > 4 && (
-                    <span className="tag-pill">+{project.tech.length - 4}</span>
-                  )}
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center gap-3 pt-3 border-t border-slate-700/50">
-                  <Link
-                    href={`/projects#${project.slug}`}
-                    className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-indigo-400 transition-colors font-medium"
-                  >
-                    <ArrowUpRight className="w-4 h-4" />
-                    Details
-                  </Link>
-                  {project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-1.5 text-sm text-slate-400 hover:text-slate-200 transition-colors ml-auto"
-                    >
-                      <Github className="w-4 h-4" />
-                      GitHub
-                    </a>
-                  ) : (
-                    <span className="ml-auto text-xs text-slate-600 italic">
-                      Code not public
+                  {project.tech.length > 5 && (
+                    <span className="px-2 py-0.5 text-xs font-mono text-[#94a3b8] bg-[#171d26] border border-[#222936] rounded">
+                      +{project.tech.length - 5}
                     </span>
                   )}
                 </div>
-              </motion.div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+              </div>
 
-        <FadeIn delay={0.3}>
-          <div className="text-center">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-slate-200 transition-colors border border-slate-700 hover:border-slate-600 px-5 py-2.5 rounded-xl"
-            >
-              View All Projects
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </FadeIn>
+              {/* Actions Footer */}
+              <div className="pt-3.5 border-t border-[#222936] flex items-center justify-between mt-auto">
+                <Link
+                  href={`/projects#${project.slug}`}
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#cbd5e1] hover:text-[#f0f4f8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded px-1"
+                >
+                  Case Study
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#94a3b8]" />
+                </Link>
+
+                {project.github ? (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#cbd5e1] hover:text-[#f0f4f8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded px-1"
+                  >
+                    <Github className="w-3.5 h-3.5 text-[#94a3b8]" />
+                    Source Code
+                  </a>
+                ) : (
+                  <span className="text-xs font-mono text-[#64748b]">
+                    Code not public
+                  </span>
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* View All Projects Action */}
+        <div className="text-center pt-2">
+          <Button href="/projects" variant="secondary" size="md">
+            View All Projects
+            <ArrowUpRight className="w-4 h-4 ml-1" />
+          </Button>
+        </div>
       </div>
     </section>
   );

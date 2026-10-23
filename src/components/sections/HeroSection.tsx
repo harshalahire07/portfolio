@@ -1,139 +1,132 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { siteConfig } from "@/lib/config";
-import { ArrowDownToLine, Mail, ChevronDown } from "lucide-react";
+import { ArrowDownToLine, ChevronDown } from "lucide-react";
 
 export default function HeroSection() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden dot-grid"
+      className="relative min-h-[calc(100vh-4rem)] md:min-h-screen flex flex-col items-center justify-between overflow-hidden bg-[#0a0d12]"
     >
-      {/* Background glows */}
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-indigo-600/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 left-1/4 w-[300px] h-[300px] bg-blue-600/4 rounded-full blur-[80px]" />
-      </div>
-
-      <div className="section-container relative pt-24 pb-16">
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto gap-8">
-          {/* Profile photo */}
+      {/* Main hero content */}
+      <div className="w-full flex-1 flex items-center justify-center section-container pt-24 pb-8 sm:pt-28 sm:pb-12">
+        <div className="flex flex-col items-center text-center max-w-2xl mx-auto gap-6 sm:gap-7">
+          {/* Profile photo with restrained border */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.2 : 0.5,
+              ease: [0.21, 0.47, 0.32, 0.98],
+            }}
             className="relative"
           >
-            <div className="relative w-32 h-32 rounded-full ring-2 ring-indigo-500/40 ring-offset-4 ring-offset-[#0f172a] shadow-2xl shadow-indigo-500/20">
-              <Image
-                src="/Professional_Image.png"
-                alt="Harshal Ahire"
-                fill
-                className="rounded-full object-cover"
-                priority
-              />
-            </div>
-            {/* Availability badge */}
-            <div className="absolute -bottom-1 -right-1 flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-full px-2.5 py-1 shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs text-emerald-400 font-medium">
-                Available
-              </span>
+            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-[#222936] p-1 bg-[#11151c]">
+              <div className="relative w-full h-full rounded-full overflow-hidden">
+                <Image
+                  src="/Professional_Image.png"
+                  alt="Harshal Ahire"
+                  fill
+                  sizes="(max-width: 640px) 112px, 128px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
             </div>
           </motion.div>
 
-          {/* Name & tagline */}
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              className="mb-2"
-            >
-              <span className="tag-pill mb-4 inline-block font-medium">
-                ⚙️ Engineering Scalable Systems
-              </span>
-            </motion.div>
-
+          {/* Heading and introduction */}
+          <div className="space-y-4">
             <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="text-5xl sm:text-6xl font-bold tracking-tight text-white mb-4"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              transition={{
+                duration: shouldReduceMotion ? 0.2 : 0.5,
+                delay: shouldReduceMotion ? 0 : 0.1,
+              }}
+              className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#f0f4f8]"
             >
-              Hi, I&apos;m <span className="gradient-text">Harshal Ahire</span>
+              Hi, I&apos;m Harshal Ahire.
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="text-lg sm:text-xl text-slate-400 leading-relaxed max-w-xl mx-auto"
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+              animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+              transition={{
+                duration: shouldReduceMotion ? 0.2 : 0.5,
+                delay: shouldReduceMotion ? 0 : 0.2,
+              }}
+              className="text-base sm:text-lg text-[#94a3b8] leading-relaxed max-w-xl mx-auto"
             >
-              <span className="text-slate-200 font-medium">Backend-focused</span> Full Stack Developer. Building scalable applications using <span className="text-slate-200 font-medium">Django, Next.js, PostgreSQL, REST APIs,</span> and real-time architectures.
+              Final-year Computer Science Engineering student building web applications and backend systems. Interested in backend engineering, full-stack development, and practical AI applications with Python, Django, PostgreSQL, and Next.js.
             </motion.p>
           </div>
 
-          {/* CTA Buttons */}
+          {/* Calls to action */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="flex flex-wrap items-center justify-center gap-3"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
+            transition={{
+              duration: shouldReduceMotion ? 0.2 : 0.5,
+              delay: shouldReduceMotion ? 0 : 0.3,
+            }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto pt-1"
           >
-            <Button href={siteConfig.resumeUrl} size="lg" external>
+            <Button
+              href="/projects"
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto"
+            >
+              View Projects
+            </Button>
+            <Button
+              href={siteConfig.resumeUrl}
+              variant="secondary"
+              size="lg"
+              external
+              className="w-full sm:w-auto"
+            >
               <ArrowDownToLine className="w-4 h-4" />
               Download Resume
             </Button>
-            <Button href="/contact" variant="secondary" size="lg">
-              <Mail className="w-4 h-4" />
-              Contact Me
-            </Button>
-          </motion.div>
-
-          {/* Quick stats */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="flex flex-wrap items-center justify-center gap-8 pt-2"
-          >
-            {[
-              { label: "Projects Built", value: "3+" },
-              { label: "Tech Stack", value: "10+" },
-              { label: "Awards", value: "1st Prize" },
-            ].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-2xl font-bold gradient-text">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-slate-500 mt-0.5">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
           </motion.div>
         </div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-slate-600"
-        >
-          <span className="text-xs">scroll</span>
-          <motion.div
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-          >
-            <ChevronDown className="w-4 h-4" />
-          </motion.div>
-        </motion.div>
       </div>
+
+      {/* Scroll indicator - positioned in flex flow at section bottom, eliminating overlap */}
+      <motion.div
+        initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: shouldReduceMotion ? 0 : 0.6, duration: 0.4 }}
+        className="pb-6 pt-2 flex flex-col items-center justify-center text-[#64748b] hover:text-[#94a3b8] transition-colors z-10"
+      >
+        <a
+          href="#engineering-focus"
+          className="flex flex-col items-center gap-1 group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded-md p-1"
+          aria-label="Scroll down to engineering focus"
+        >
+          <span className="text-[11px] font-mono tracking-wider text-[#64748b] group-hover:text-[#94a3b8] transition-colors uppercase">
+            scroll
+          </span>
+          <motion.div
+            animate={shouldReduceMotion ? undefined : { y: [0, 4, 0] }}
+            transition={
+              shouldReduceMotion
+                ? undefined
+                : { repeat: Infinity, duration: 2, ease: "easeInOut" }
+            }
+          >
+            <ChevronDown className="w-3.5 h-3.5 text-[#64748b] group-hover:text-[#94a3b8] transition-colors" />
+          </motion.div>
+        </a>
+      </motion.div>
     </section>
   );
 }

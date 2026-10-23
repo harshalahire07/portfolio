@@ -11,7 +11,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://harshalahire.dev"),
+  metadataBase: new URL("https://harshal-ahire.vercel.app"),
   title: {
     default: "Harshal Ahire — Full Stack Engineer",
     template: "%s | Harshal Ahire",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://harshalahire.dev",
+    url: "https://harshal-ahire.vercel.app",
     title: "Harshal Ahire — Full Stack Engineer",
     description:
       "CS Engineer building scalable web systems with Django & modern frameworks.",
@@ -74,7 +74,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-[#0f172a] text-slate-100 antialiased flex flex-col">
+      <body className="min-h-screen bg-[#0a0d12] text-[#f0f4f8] antialiased flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

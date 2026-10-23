@@ -1,88 +1,67 @@
 "use client";
 
-import { FadeIn } from "@/components/ui/Animations";
-import { motion } from "framer-motion";
 import { Trophy } from "lucide-react";
-
-const achievements = [
-  {
-    icon: "💼",
-    title: "Full Stack Web Developer Internship",
-    org: "SPARD Technologies",
-    year: "Jan 2026 – Apr 2026",
-    description:
-      "Completed a production-oriented full-stack web development internship focused on backend systems, REST APIs, authentication workflows, and scalable application development using Django and PostgreSQL.",
-    tags: ["Django", "REST APIs", "PostgreSQL", "GitHub", "Backend"],
-  },
-  {
-    icon: "🏆",
-    title: "1st Prize — IoT Tech Fest",
-    org: "College Technical Festival",
-    year: "2024",
-    description:
-      "Won first prize among 40+ competing teams for building a fully automated Smart Hydroponics IoT System with real-time sensor monitoring, MQTT data streaming, and threshold-based automated plant nutrition control.",
-    tags: ["IoT", "ESP32", "MQTT", "Django", "Real-time"],
-  },
-  {
-    icon: "🎓",
-    title: "Backend Engineering Journey",
-    org: "Pimpri Chinchwad University",
-    year: "2023 – Present",
-    description:
-      "Pursuing B.Tech in Computer Science Engineering with focus on backend systems, scalable APIs, databases, and modern software engineering practices.",
-    tags: ["Computer Science", "Backend Systems", "Software Engineering"],
-  },
-];
 
 export default function AchievementsSection() {
   return (
-    <section id="achievements" className="py-24">
+    <section id="achievements" className="py-20 sm:py-24 border-t border-[#222936] bg-[#0a0d12]">
       <div className="section-container">
-        <FadeIn>
-          <div className="text-center mb-16">
-            <span className="tag-pill mb-4 inline-block">Achievements</span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white">
-              Recognition & <span className="gradient-text">Milestones</span>
-            </h2>
-          </div>
-        </FadeIn>
+        {/* Section Header */}
+        <div className="text-center mb-12 sm:mb-16">
+          <span className="text-xs font-mono font-medium text-[#94a3b8] uppercase tracking-wider block mb-2">
+            Recognition
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#f0f4f8] tracking-tight">
+            Honors & Achievements
+          </h2>
+          <p className="text-sm sm:text-base text-[#94a3b8] mt-2.5 max-w-lg mx-auto leading-relaxed">
+            Verified competitive awards and technical milestones.
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
-          {achievements.map((item, i) => (
-            <FadeIn key={item.title} delay={i * 0.1}>
-              <motion.div
-                whileHover={{ y: -4 }}
-                transition={{ duration: 0.2 }}
-                className="glass-card p-6 h-full"
-              >
-                <div className="flex items-start gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-2xl flex-shrink-0">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white text-base leading-tight">
-                      {item.title}
-                    </h3>
-                    <div className="text-xs text-slate-500 mt-1">
-                      {item.org} · {item.year}
-                    </div>
-                  </div>
+        {/* Achievement Card */}
+        <div className="max-w-2xl mx-auto">
+          <div className="bg-[#11151c] border border-[#222936] hover:border-[#323d4f] rounded-xl p-6 sm:p-8 transition-colors duration-150">
+            <div className="flex items-start gap-4 mb-4">
+              <div className="w-10 h-10 rounded-lg bg-[#171d26] border border-[#222936] flex items-center justify-center flex-shrink-0 text-[#3b82f6]">
+                <Trophy className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <h3 className="text-lg font-semibold text-[#f0f4f8] tracking-tight">
+                    1st Prize — IoT Tech Fest
+                  </h3>
+                  <span className="px-2.5 py-0.5 rounded text-xs font-mono font-medium text-[#cbd5e1] bg-[#171d26] border border-[#222936]">
+                    2024
+                  </span>
                 </div>
-
-                <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                  {item.description}
+                <p className="text-xs font-mono text-[#94a3b8]">
+                  Smart Hydroponics IoT System · College Technical Festival
                 </p>
+              </div>
+            </div>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag-pill">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </FadeIn>
-          ))}
+            <p className="text-sm text-[#cbd5e1] leading-relaxed mb-5">
+              Awarded First Prize among 40+ competing student teams for engineering an automated Smart Hydroponics IoT System. Demonstrated real-time sensor telemetry (pH, temperature, humidity) from ESP32 edge microcontrollers over MQTT to a centralized Django backend, triggering threshold-based automated relay controls.
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#222936]">
+              {[
+                "IoT Architecture",
+                "ESP32",
+                "MQTT",
+                "Django",
+                "Real-Time Systems",
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-2 py-0.5 text-xs font-mono text-[#cbd5e1] bg-[#171d26] border border-[#222936] rounded"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
