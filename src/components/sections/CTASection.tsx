@@ -1,45 +1,63 @@
-"use client";
-
 import Button from "@/components/ui/Button";
 import { siteConfig } from "@/lib/config";
-import { Mail, Github } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section id="cta" className="py-20 sm:py-24 border-t border-[#222936] bg-[#0a0d12]">
+    <section
+      id="contact-cta"
+      className="py-16 sm:py-24 border-t border-[var(--border-default)] bg-[var(--bg-canvas)]"
+    >
       <div className="section-container">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="bg-[#11151c] border border-[#222936] rounded-xl p-8 sm:p-12">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#f0f4f8] tracking-tight mb-3">
-              Get in Touch
-            </h2>
-            <p className="text-sm sm:text-base text-[#94a3b8] max-w-md mx-auto leading-relaxed mb-8">
-              Open to full-time engineering roles, internships, and technical collaboration. Feel free to reach out directly.
+        <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div className="max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+              Contact
             </p>
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+              Have a project or opportunity in mind?
+            </h2>
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+              I&apos;m interested in connecting with teams working on
+              interesting software projects and opportunities in full-stack
+              development.
+            </p>
+          </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Button href="/contact" variant="primary" size="lg" className="w-full sm:w-auto">
-                <Mail className="w-4 h-4" />
-                Send Message
-              </Button>
-              <Button
-                href={siteConfig.github}
-                variant="secondary"
-                size="lg"
-                external
-                className="w-full sm:w-auto"
-              >
-                <Github className="w-4 h-4" />
-                View GitHub
-              </Button>
-            </div>
+          <div className="flex flex-col items-start md:items-end gap-4 flex-shrink-0">
+            <Button
+              href="/contact"
+              variant="primary"
+              size="md"
+              className="w-full sm:w-auto"
+            >
+              Get in Touch
+            </Button>
 
-            <div className="mt-8 pt-6 border-t border-[#222936] text-xs font-mono text-[#94a3b8]">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-[var(--text-secondary)]">
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="hover:text-[#f0f4f8] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3b82f6] rounded px-1"
+                className="hover:text-[var(--accent-primary)] transition-colors duration-150"
               >
                 {siteConfig.email}
+              </a>
+              <span aria-hidden="true" className="text-[var(--border-strong)]">
+                ·
+              </span>
+              <a
+                href={siteConfig.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--accent-primary)] transition-colors duration-150"
+              >
+                GitHub
+              </a>
+              <a
+                href={siteConfig.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[var(--accent-primary)] transition-colors duration-150"
+              >
+                LinkedIn
               </a>
             </div>
           </div>

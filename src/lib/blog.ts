@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
     content: `
 ## Introduction
 
-Django REST Framework (DRF) is the gold standard for building REST APIs in Python. In this post, I'll walk through the key architectural decisions I made while building production APIs at SPARD Technologies.
+Django REST Framework (DRF) is a widely used toolkit for building REST APIs in Python. In this post, I'll walk through the key architectural decisions I follow when designing REST APIs with DRF.
 
 ## ViewSets vs APIViews
 
@@ -78,7 +78,7 @@ class AssetSerializer(serializers.ModelSerializer):
 - Keep serializers thin — business logic belongs in services or model methods
 - Write tests for every endpoint, especially permission boundaries
 
-Building APIs this way at SPARD taught me that API design is fundamentally about control — controlling what data gets exposed, who can access it, and how it performs at scale.
+Building APIs this way taught me that API design is fundamentally about control — controlling what data gets exposed, who can access it, and how queries perform.
     `,
   },
   {
@@ -177,7 +177,7 @@ The judges were impressed by the **end-to-end automation** — no human interven
     content: `
 ## Why This Matters
 
-A slow database query in production can silently kill user experience. After migrating our facility management system from SQLite to PostgreSQL, I had to optimize queries handling thousands of assets and work orders.
+A slow database query can quickly degrade user experience. While migrating a facility management system from SQLite to PostgreSQL, I focused on optimizing queries across nested assets and work orders.
 
 ## The N+1 Problem
 

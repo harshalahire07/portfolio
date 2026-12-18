@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { blogPosts } from "@/lib/blog";
-import { FadeIn } from "@/components/ui/Animations";
-import { ArrowLeft, Clock, Calendar } from "lucide-react";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,83 +38,106 @@ function formatDate(dateStr: string) {
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
-  if (!post) notFound();
+  const index = blogPosts.findIndex((p) => p.slug === slug);
+  if (index === -1) notFound();
+
+  const post = blogPosts[index];
+  const prevPost = index > 0 ? blogPosts[index - 1] : null;
+  const nextPost = index < blogPosts.length - 1 ? blogPosts[index + 1] : null;
 
   return (
-    <div className="min-h-screen pt-24 pb-24">
+    <div className="py-12 sm:py-16 bg-[var(--bg-canvas)]">
       <div className="section-container">
-        <FadeIn>
+        <article className="max-w-[740px] mx-auto">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors mb-8 group"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150 mb-8"
           >
-            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-            Back to Blog
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Blog</span>
           </Link>
 
-          <div className="max-w-2xl">
-            {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-5">
+          <header className="pb-8 mb-8 border-b border-[var(--border-default)]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--text-muted)] mb-3">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.readTime}</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight mb-4">
+              {post.title}
+            </h1>
+
+            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-5">
+              {post.excerpt}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <span key={tag} className="tag-pill">
                   {tag}
                 </span>
               ))}
             </div>
+          </header>
 
-            {/* Title */}
-            <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">
-              {post.title}
-            </h1>
+          <div
+            className="prose prose-sm sm:prose-base max-w-none
+              prose-headings:font-bold prose-headings:tracking-tight
+              prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
+              prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-3
+              prose-p:leading-relaxed prose-li:leading-relaxed
+              prose-pre:p-4 sm:prose-pre:p-5 prose-pre:text-xs sm:prose-pre:text-sm prose-pre:leading-relaxed prose-pre:font-mono
+              prose-a:no-underline hover:prose-a:underline"
+          >
+            <BlogContent content={post.content} />
+          </div>
 
-            {/* Meta */}
-            <div className="flex items-center gap-4 text-sm text-slate-500 mb-8 pb-8 border-b border-slate-800">
-              <div className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" />
-                <span>{formatDate(post.date)}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" />
-                <span>{post.readTime}</span>
-              </div>
+          <nav
+            aria-label="Article navigation"
+            className="mt-14 pt-8 border-t border-[var(--border-default)] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+          >
+            <div>
+              {prevPost ? (
+                <Link
+                  href={`/blog/${prevPost.slug}`}
+                  className="group inline-flex flex-col items-start gap-1"
+                >
+                  <span className="text-xs font-mono text-[var(--text-muted)] inline-flex items-center gap-1">
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Previous
+                  </span>
+                  <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors duration-150">
+                    {prevPost.title}
+                  </span>
+                </Link>
+              ) : (
+                <Link
+                  href="/blog"
+                  className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>All articles</span>
+                </Link>
+              )}
             </div>
-          </div>
-        </FadeIn>
 
-        <FadeIn delay={0.1}>
-          <div className="max-w-2xl">
-            {/* Prose content rendered from markdown-like string */}
-            <div
-              className="prose prose-invert prose-sm sm:prose-base max-w-none
-                prose-headings:font-bold prose-headings:text-slate-100
-                prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-                prose-h3:text-lg prose-h3:mt-6 prose-h3:mb-3
-                prose-p:text-slate-400 prose-p:leading-relaxed
-                prose-code:text-indigo-300 prose-code:bg-slate-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-code:before:content-none prose-code:after:content-none
-                prose-pre:bg-[#1e293b] prose-pre:border prose-pre:border-slate-700 prose-pre:rounded-xl prose-pre:shadow-xl prose-pre:overflow-x-auto
-                prose-pre:text-sm prose-pre:leading-relaxed
-                prose-li:text-slate-400
-                prose-strong:text-slate-200
-                prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline"
-            >
-              <BlogContent content={post.content} />
-            </div>
-          </div>
-        </FadeIn>
-
-        {/* Back link */}
-        <FadeIn delay={0.2}>
-          <div className="max-w-2xl mt-16 pt-8 border-t border-slate-800">
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              View all articles
-            </Link>
-          </div>
-        </FadeIn>
+            {nextPost && (
+              <Link
+                href={`/blog/${nextPost.slug}`}
+                className="group inline-flex flex-col items-start sm:items-end gap-1 sm:text-right"
+              >
+                <span className="text-xs font-mono text-[var(--text-muted)] inline-flex items-center gap-1">
+                  Next
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-sm font-medium text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors duration-150">
+                  {nextPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        </article>
       </div>
     </div>
   );
@@ -123,7 +145,7 @@ export default async function BlogPostPage({ params }: Props) {
 
 /**
  * Simple markdown-to-JSX renderer for blog content.
- * Handles: headings, code blocks, inline code, bold, paragraphs.
+ * Handles: headings, code blocks, inline code, bold, lists, paragraphs.
  */
 function BlogContent({ content }: { content: string }) {
   const lines = content.trim().split("\n");
@@ -144,8 +166,10 @@ function BlogContent({ content }: { content: string }) {
         i++;
       }
       elements.push(
-        <pre key={key++} className="code-block">
-          <code className={`language-${lang}`}>{codeLines.join("\n")}</code>
+        <pre key={key++}>
+          <code className={lang ? `language-${lang}` : undefined}>
+            {codeLines.join("\n")}
+          </code>
         </pre>,
       );
       i++;
