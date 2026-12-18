@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -10,22 +10,28 @@ const inter = Inter({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://harshal-ahire.vercel.app"),
   title: {
-    default: "Harshal Ahire — Full Stack Engineer",
+    default: "Harshal Ahire | Full-Stack Developer",
     template: "%s | Harshal Ahire",
   },
   description:
-    "Computer Science Engineer specializing in Django, Full Stack Development, and Scalable Web Systems. Open to internship and full-time opportunities.",
+    "Final-year Computer Science Engineering student and Full-Stack Developer building practical web applications using Python, Django, React and Next.js.",
   keywords: [
     "Harshal Ahire",
-    "Full Stack Developer",
-    "Django Developer",
+    "Full-Stack Developer",
     "Python Developer",
-    "Computer Science Engineer",
+    "Django Developer",
+    "Next.js Developer",
+    "Computer Science Engineering",
     "Portfolio",
-    "Web Developer India",
   ],
   authors: [{ name: "Harshal Ahire" }],
   creator: "Harshal Ahire",
@@ -33,24 +39,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://harshal-ahire.vercel.app",
-    title: "Harshal Ahire — Full Stack Engineer",
+    title: "Harshal Ahire | Full-Stack Developer",
     description:
-      "CS Engineer building scalable web systems with Django & modern frameworks.",
-    siteName: "Harshal Ahire Portfolio",
+      "Final-year Computer Science Engineering student and Full-Stack Developer working with Python, Django, React and Next.js.",
+    siteName: "Harshal Ahire",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Harshal Ahire — Full Stack Engineer",
+        alt: "Harshal Ahire | Full-Stack Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harshal Ahire — Full Stack Engineer",
+    title: "Harshal Ahire | Full-Stack Developer",
     description:
-      "CS Engineer building scalable web systems with Django & modern frameworks.",
+      "Final-year Computer Science Engineering student and Full-Stack Developer working with Python, Django, React and Next.js.",
     images: ["/og-image.png"],
   },
   robots: {
@@ -65,16 +71,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="min-h-screen bg-[#0a0d12] text-[#f0f4f8] antialiased flex flex-col">
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

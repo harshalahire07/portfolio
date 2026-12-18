@@ -1,11 +1,11 @@
 export const siteConfig = {
   name: "Harshal Ahire",
   tagline:
-    "Backend-focused Full Stack Developer | Scalable Web Systems",
+    "Final-year Computer Science Engineering student and Full-Stack Developer building practical web applications using Python, Django, React and Next.js.",
   email: "harshddahire@gmail.com",
   github: "https://github.com/harshalahire07",
   linkedin: "https://linkedin.com/in/harshal-ahire07",
-  location: "India",
+  location: "Pune, India",
   resumeUrl: "/Harshal_Ahire_Resume.pdf",
 };
 

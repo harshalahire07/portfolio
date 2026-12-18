@@ -1,135 +1,120 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Mail, MapPin, Github, Linkedin } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import ContactForm from "@/components/sections/ContactForm";
 import { siteConfig } from "@/lib/config";
-import { FadeIn } from "@/components/ui/Animations";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Harshal Ahire — open to internships, full-time roles, and interesting projects.",
+    "Get in touch with Harshal Ahire regarding internships, graduate developer roles, or full-stack software projects.",
 };
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen pt-24 pb-24">
+    <div className="py-12 sm:py-16 bg-[var(--bg-canvas)]">
       <div className="section-container">
-        <FadeIn>
-          <div className="mb-4">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-300 transition-colors mb-8 group"
-            >
-              <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-              Back to Home
-            </Link>
-          </div>
-          <div className="mb-16">
-            <span className="tag-pill mb-4 inline-block">Get In Touch</span>
-            <h1 className="text-4xl sm:text-5xl font-bold text-white mb-4">
-              Let&apos;s <span className="gradient-text">Connect</span>
-            </h1>
-            <p className="text-slate-400 max-w-lg leading-relaxed">
-              Open to internships, full-time roles, freelance projects, and
-              interesting conversations. I usually respond within 24 hours.
-            </p>
-          </div>
-        </FadeIn>
+        <div className="mb-12">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150 mb-8"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Home</span>
+          </Link>
 
-        <div className="grid lg:grid-cols-5 gap-8">
-          {/* Left sidebar */}
-          <FadeIn delay={0.1} className="lg:col-span-2">
-            <div className="space-y-4">
-              {/* Contact details */}
-              <div className="glass-card p-6">
-                <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">
-                  Contact Details
-                </h2>
-                <div className="space-y-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
-                      <Mail className="w-4 h-4 text-indigo-400" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-600 mb-0.5">Email</div>
-                      <a
-                        href={`mailto:${siteConfig.email}`}
-                        className="text-sm text-slate-300 hover:text-white transition-colors"
-                      >
-                        {siteConfig.email}
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-4 h-4 text-indigo-400" />
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-600 mb-0.5">
-                        Location
-                      </div>
-                      <span className="text-sm text-slate-300">
-                        {siteConfig.location}
-                      </span>
-                    </div>
-                  </div>
+          <p className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-2">
+            Contact
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] mb-3">
+            Let&apos;s Connect.
+          </h1>
+          <p className="text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+            Have an opportunity, project idea, or question? I&apos;d be happy
+            to hear from you.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left column: verified contact details */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg p-6">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-4">
+                Direct Contact
+              </h2>
+
+              <dl className="space-y-4">
+                <div>
+                  <dt className="text-xs font-mono text-[var(--text-muted)] mb-1">
+                    Email
+                  </dt>
+                  <dd>
+                    <a
+                      href={`mailto:${siteConfig.email}`}
+                      className="text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors duration-150 break-all"
+                    >
+                      {siteConfig.email}
+                    </a>
+                  </dd>
                 </div>
-              </div>
 
-              {/* Social links */}
-              <div className="glass-card p-6">
-                <h2 className="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-4">
-                  Find Me Online
-                </h2>
-                <div className="space-y-3">
+                <div>
+                  <dt className="text-xs font-mono text-[var(--text-muted)] mb-1">
+                    Location
+                  </dt>
+                  <dd className="text-sm text-[var(--text-secondary)]">
+                    {siteConfig.location}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-lg p-6">
+              <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] mb-4">
+                Profiles
+              </h2>
+
+              <ul className="space-y-3">
+                <li>
                   <a
                     href={siteConfig.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-slate-200 transition-colors group"
+                    className="flex items-center justify-between text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
                   >
-                    <Github className="w-4 h-4" />
-                    <span>GitHub</span>
-                    <span className="ml-auto text-xs text-slate-700 group-hover:text-slate-500">
+                    <span className="font-medium text-[var(--text-primary)]">
+                      GitHub
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)]">
                       @harshalahire07
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </a>
+                </li>
+                <li>
                   <a
                     href={siteConfig.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 text-sm text-slate-400 hover:text-slate-200 transition-colors group"
+                    className="flex items-center justify-between text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors duration-150"
                   >
-                    <Linkedin className="w-4 h-4" />
-                    <span>LinkedIn</span>
-                    <span className="ml-auto text-xs text-slate-700 group-hover:text-slate-500">
+                    <span className="font-medium text-[var(--text-primary)]">
+                      LinkedIn
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--text-muted)]">
                       @harshal-ahire07
+                      <ArrowUpRight className="w-3.5 h-3.5" />
                     </span>
                   </a>
-                </div>
-              </div>
-
-              {/* Availability */}
-              <div className="glass-card p-5 bg-gradient-to-br from-emerald-500/5 to-transparent border-emerald-500/20">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-sm font-medium text-emerald-400">
-                    Available for Opportunities
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  Open to internships, full-time roles, and project
-                  collaborations starting immediately.
-                </p>
-              </div>
+                </li>
+              </ul>
             </div>
-          </FadeIn>
+          </div>
 
-          {/* Contact Form */}
-          <FadeIn delay={0.15} className="lg:col-span-3">
+          {/* Right column: Contact form */}
+          <div className="lg:col-span-7">
             <ContactForm />
-          </FadeIn>
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,10 @@
+export type ProjectStatus = "completed" | "ongoing";
+
 export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  status: ProjectStatus;
   description: string;
   longDescription: string;
   tech: string[];
@@ -18,11 +21,13 @@ export const projects: Project[] = [
     slug: "bookflow",
     title: "BookFlow",
     subtitle: "Full-Stack Book Marketplace",
+    status: "completed",
     description:
-      "A scalable marketplace for trading and purchasing books, featuring real-time chat, JWT hybrid authentication, and a robust RESTful architecture.",
+      "A full-stack marketplace for listing, buying, and trading books, featuring real-time chat, hybrid Firebase and JWT authentication, and a RESTful backend.",
     longDescription:
-      "BookFlow is a full-stack application engineered to handle end-to-end book trading workflows. Built with a decoupled Next.js frontend and Django REST Framework backend, it incorporates real-time WebSocket messaging, transaction lifecycle management, and a hybrid Firebase + JWT authentication flow. The system utilizes PostgreSQL for transactional data integrity and normalized schema design.",
+      "BookFlow is a full-stack web application built to support end-to-end book listing and trading workflows. Built with a Next.js frontend and a Django REST Framework backend, it uses WebSockets for real-time buyer-seller messaging, manages trade state transitions, and uses PostgreSQL for relational data modeling.",
     tech: [
+      "Python",
       "Django REST Framework",
       "Next.js",
       "PostgreSQL",
@@ -30,15 +35,14 @@ export const projects: Project[] = [
       "Firebase Auth",
       "JWT",
       "Tailwind CSS",
-      "Python",
     ],
-    role: "Full Stack Software Engineer",
+    role: "Full-Stack Developer",
     highlights: [
-      "Engineered real-time chat functionality using WebSockets (Django Channels) and Redis, reducing message delivery latency to milliseconds",
-      "Architected a custom authentication pipeline hybridizing Firebase OAuth with native Django JWTs for seamless cross-platform security",
-      "Designed a normalized PostgreSQL schema to maintain strict ACID compliance across users, listings, messages, and trade transactions",
-      "Developed comprehensive RESTful APIs with DRF ViewSets, optimizing query performance via prefetch_related and select_related",
-      "Implemented state machine logic for trade negotiations (Pending -> Accepted -> Completed/Cancelled)",
+      "Implemented real-time chat between buyers and sellers using WebSockets (Django Channels) and Redis",
+      "Built an authentication pipeline combining Firebase OAuth with Django JWT tokens",
+      "Designed a normalized PostgreSQL schema for users, listings, messages, and trade records",
+      "Developed RESTful APIs with DRF ViewSets, optimizing queries using select_related and prefetch_related",
+      "Implemented trade state transitions (Pending -> Accepted -> Completed/Cancelled)",
     ],
     github: "https://github.com/harshalahire07/bookflow",
     featured: true,
@@ -47,25 +51,26 @@ export const projects: Project[] = [
     slug: "edgemakers-facility",
     title: "EdgeMakers Multisolutions",
     subtitle: "Facility Management Platform",
+    status: "completed",
     description:
-      "Facility management platform handling asset tracking, maintenance scheduling, staff coordination, and work order management via REST APIs.",
+      "A facility management platform handling asset tracking, maintenance scheduling, staff coordination, and work order management via REST APIs.",
     longDescription:
-      "A facility management system built for EdgeMakers Multisolutions providing a centralized backend platform for managing assets, scheduled maintenance, work orders, and facility staff. Built with Django REST Framework for APIs consumed by a frontend client, with PostgreSQL as the production database to handle complex hierarchical data models.",
+      "A facility management system built for EdgeMakers Multisolutions providing a centralized backend for managing assets, scheduled maintenance, work orders, and facility staff. Built with Django REST Framework and PostgreSQL to model hierarchical facility data and role-based workflows.",
     tech: [
+      "Python",
       "Django",
       "Django REST Framework",
       "PostgreSQL",
-      "Python",
       "REST API",
       "JWT",
       "Bootstrap",
     ],
-    role: "Backend Engineer",
+    role: "Backend Developer",
     highlights: [
-      "Architected the RESTful API layer using DRF serializers, ViewSets, and strict permission classes for resource authorization",
+      "Built the RESTful API layer using DRF serializers, ViewSets, and permission classes for resource authorization",
       "Designed normalized PostgreSQL schemas mapping facility hierarchies (Buildings -> Floors -> Assets) and maintenance workflows",
-      "Implemented secure JWT-based authentication with Role-Based Access Control (RBAC) supporting Admin, Staff, and Viewer contexts",
-      "Built automated notification mechanisms using Django signals for real-time work order dispatching",
+      "Implemented JWT-based authentication with Role-Based Access Control (RBAC) for Admin, Staff, and Viewer roles",
+      "Added automated notification triggers using Django signals for work order updates",
     ],
     github: "https://github.com/harshalahire07/EDGEMAKERS-Multisolutions",
     featured: true,
@@ -74,10 +79,11 @@ export const projects: Project[] = [
     slug: "dr-precaution",
     title: "Dr. Precaution",
     subtitle: "AI Medical Diagnostic System",
+    status: "completed",
     description:
-      "A healthcare advisory system that predicts diseases from reported symptoms using ML classification models and Cohere LLM integration for precautions.",
+      "A healthcare advisory web application that predicts potential conditions from user-reported symptoms using machine learning classifiers and Cohere API guidance.",
     longDescription:
-      "Dr. Precaution is a Flask-based medical diagnostic platform that predicts potential health conditions based on user-reported symptoms using trained ML classifiers. The system maps symptoms, computes prediction probabilities, and integrates the Cohere API to deliver contextual precautions, dietary advice, and medication guidance. The backend is architected with SQLAlchemy, using SQLite during local development and PostgreSQL in production.",
+      "Dr. Precaution is a Flask-based diagnostic advisory application that predicts potential health conditions from user-reported symptoms using trained machine learning classifiers. It maps symptoms, computes prediction probabilities, and integrates the Cohere API to provide contextual precautions, dietary advice, and medication guidance. The backend uses SQLAlchemy with SQLite for local development and PostgreSQL support.",
     tech: [
       "Python",
       "Flask",
@@ -88,12 +94,12 @@ export const projects: Project[] = [
       "Cohere API",
       "Pandas",
     ],
-    role: "Backend & ML Engineer",
+    role: "Backend & ML Developer",
     highlights: [
-      "Trained and serialized ML classifiers (Decision Tree, Naive Bayes) achieving 90%+ accuracy on cross-validated symptom datasets",
-      "Integrated Cohere API to generate contextual medical explanations, precautions, and dietary recommendations for predicted conditions",
-      "Architected backend using Flask and SQLAlchemy with normalized schemas, utilizing SQLite in development and PostgreSQL in production",
-      "Engineered automated data preprocessing pipelines using Pandas to clean and vectorize symptom datasets for real-time inference",
+      "Trained and serialized symptom classification models (Decision Tree, Naive Bayes) using Scikit-learn",
+      "Integrated the Cohere API to generate contextual explanations, precautions, and dietary recommendations",
+      "Built the backend with Flask and SQLAlchemy using normalized schemas with SQLite and PostgreSQL support",
+      "Created data preprocessing pipelines using Pandas to clean and vectorize symptom datasets for inference",
     ],
     github: "https://github.com/harshalahire07/My_First_Project",
     featured: true,
@@ -101,29 +107,69 @@ export const projects: Project[] = [
   {
     slug: "smart-hydroponics",
     title: "Smart Hydroponics IoT System",
-    subtitle: "Distributed Sensor Network",
+    subtitle: "IoT Sensor & Automation System",
+    status: "completed",
     description:
-      "1st Prize winner at IoT Tech Fest — An automated telemetry system streaming real-time sensor data from microcontrollers to a centralized Django backend.",
+      "1st Prize winner at IoT Tech Fest — An automated telemetry system streaming sensor data from ESP32 microcontrollers to a Django backend.",
     longDescription:
-      "An end-to-end distributed IoT solution for automated hydroponics management. The architecture relies on ESP32 microcontrollers acting as edge nodes that stream sensor telemetry (pH, temp, humidity, EC) to a central Django backend via MQTT and HTTP protocols. The web dashboard visualizes time-series data and triggers threshold-based automated relay controls.",
+      "An IoT monitoring and automation system for hydroponics management. ESP32 microcontrollers act as edge nodes that stream sensor readings (pH, temperature, humidity, EC) to a central Django backend via MQTT and HTTP. A web dashboard displays live readings and triggers threshold-based automated relay controls.",
     tech: [
       "Python",
       "Django",
       "MQTT",
-      "IoT Architecture",
       "REST API",
       "ESP32",
       "C++",
     ],
-    role: "Systems Engineer",
+    role: "Systems & Backend Developer",
     highlights: [
-      "Won 1st Prize at college IoT Tech Fest for demonstrating robust hardware-to-software integration and system reliability",
+      "Won 1st Prize at the college IoT Tech Fest for hardware-to-software integration",
       "Implemented MQTT message brokering between ESP32 edge devices and Django consumer services",
-      "Engineered an automated control loop that processes incoming telemetry and dispatches relay-actuation commands based on configured thresholds",
-      "Built a real-time WebSocket dashboard for live sensor visualization and designed alert systems for anomalous readings",
+      "Built an automated control loop that evaluates incoming telemetry and triggers relay commands based on configured thresholds",
+      "Built a WebSocket dashboard for live sensor visualization and threshold alerts",
     ],
     github: null,
     featured: true,
-    badge: "1st Prize",
+    badge: "1st Prize — IoT Tech Fest",
+  },
+  {
+    slug: "ai-document-verification",
+    title: "AI Document Verification & Hallucination Repair",
+    subtitle: "Final-Year B.Tech Major Project",
+    status: "ongoing",
+    description:
+      "An ongoing final-year B.Tech project where users upload PDF documents, ask questions, receive page-referenced answers, and verify or repair unsupported claims.",
+    longDescription:
+      "An ongoing final-year B.Tech major project developed by a team of four students. Users upload PDF documents and ask questions about their contents. The system extracts and processes document text, grounds answers with exact page references and supporting sources, identifies unsupported answers or conflicting information across documents, validates responses against retrieved evidence, and attempts to repair unsupported or incorrect answers.",
+    tech: ["Python", "PDF Processing", "LLM Integration"],
+    role: "Backend Development & Hallucination Repair (Team of 4)",
+    highlights: [
+      "Extracting and processing text from uploaded PDF documents with page-level source tracking",
+      "Answering user queries grounded in uploaded documents with exact page references and supporting sources",
+      "Identifying unsupported answers and detecting conflicting information between documents",
+      "Validating generated answers against retrieved evidence and attempting repair of unsupported or incorrect claims (in progress)",
+    ],
+    github: null,
+    featured: true,
+    badge: "Ongoing",
   },
 ];
+
+const PROJECT_ORDER = [
+  "bookflow",
+  "edgemakers-facility",
+  "ai-document-verification",
+  "dr-precaution",
+  "smart-hydroponics",
+] as const;
+
+export function getOrderedProjects(): Project[] {
+  const bySlug = new Map(projects.map((p) => [p.slug, p]));
+  const ordered = PROJECT_ORDER.map((slug) => bySlug.get(slug)).filter(
+    (p): p is Project => Boolean(p),
+  );
+  const remaining = projects.filter(
+    (p) => !(PROJECT_ORDER as readonly string[]).includes(p.slug),
+  );
+  return [...ordered, ...remaining];
+}
